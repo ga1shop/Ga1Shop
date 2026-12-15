@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ga1Shop| Sklep z ubraniami ga1me2rk</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #12121d;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #29293d;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #a855f7;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #bd70ff;
+}
+
+.cart-button {
+  background: #922ee8;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background:
+    radial-gradient(ellipse at center, #35105a 0%, #171022 45%, #090910 100%);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #b65cff;
+}
+
+.hero p {
+  color: #c6bdd2;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.main-button {
+  display: inline-block;
+  background: #a13cf0;
+  color: white;
+  padding: 15px 28px;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.main-button:hover {
+  background: #bd6cff;
+}
+
+.container {
+  width: 88%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 50px 0;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.section-title span {
+  color: #b65cff;
+}
+
+.search {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 22px;
+  background: #171722;
+  border: 1px solid #39394e;
+  color: white;
+  border-radius: 9px;
+  outline: none;
+  font-size: 16px;
+}
+
+.search:focus {
+  border-color: #a855f7;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.category {
+  background: #1b1b2a;
+  border: 1px solid #39394e;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.category.active,
+.category:hover {
+  background: #922ee8;
+  border-color: #922ee8;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: #15151f;
+  border: 1px solid #29293d;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #222230;
+}
+
+.product-info {
+  padding: 18px;
+}
+
+.product-info h3 {
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  color: #aaa;
+  margin-bottom: 13px;
+}
+
+.price {
+  font-size: 23px;
+  font-weight: bold;
+  color: #bd70ff;
+  margin-bottom: 15px;
+}
+
+.add-button {
+  width: 100%;
+  background: #922ee8;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-button:hover {
+  background: #b65cff;
+}
+
+.cart-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.cart-content {
+  background: #171722;
+  border: 1px solid #a855f7;
+  border-radius: 15px;
+  padding: 25px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.cart-content h2 {
+  margin-bottom: 20px;
+}
+
+.close {
+  float: right;
+  background: #39394e;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #39394e;
+}
+
+.cart-item button {
+  background: #8b2929;
+  color: white;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 22px;
+  margin: 25px 0;
+  color: #bd70ff;
+}
+
+.empty {
+  color: #aaa;
+  padding: 20px 0;
+}
+
+footer {
+  background: #12121d;
+  border-top: 1px solid #29293d;
+  padding: 35px 20px;
+  text-align: center;
+  color: #aaa;
+}
+
+footer h2 {
+  color: white;
+  margin-bottom: 12px;
+}
+
+footer span {
+  color: #a855f7;
+}
+
+.notice {
+  font-size: 13px;
+  color: #888;
+  margin-top: 15px;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 70px 15px;
+  }
+
+  .container {
+    width: 92%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GAMER<span>ZONE</span></div>
+
+  <nav>
+    <a href="#">Strona główna</a>
+    <a href="#products">Sklep</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+
+  <button class="cart-button" onclick="openCart()">
+    🛒 Koszyk (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<section class="hero">
+  <h1>WITAJ W <span>Ga1Shop</span></h1>
+  <p>Twój świat. Twój styl. Twój sklep.</p>
+  <a href="#products" class="main-button">ODKRYJ PRODUKTY</a>
+</section>
+
+<main class="container" id="products">
+
+  <h2 class="section-title">NASZE <span>PRODUKTY</span></h2>
+
+  <input
+    type="text"
+    id="search"
+    class="search"
+    placeholder="🔍 Wyszukaj produkt..."
+    oninput="showProducts()"
+  >
+
+  <div class="categories">
+    <button class="category active" onclick="filterCategory('Wszystko',this)">Wszystko</button>
+    <button class="category" onclick="filterCategory('Gaming',this)">Gaming</button>
+    <button class="category" onclick="filterCategory('Ubrania',this)">Ubrania</button>
+    <button class="category" onclick="filterCategory('Akcesoria',this)">Akcesoria</button>
+  </div>
+
+  <div class="products" id="productList"></div>
+
+</main>
+
+<div class="cart-panel" id="cartPanel" onclick="outsideClose(event)">
+  <div class="cart-content">
+    <button class="close" onclick="closeCart()">X</button>
+    <h2>🛒 Twój koszyk</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="total">Razem: 0 zł</div>
+
+    <button class="add-button" onclick="checkout()">
+      PRZEJDŹ DO ZAKUPU
+    </button>
+    <p class="notice">
+      Wersja demonstracyjna – zamówienia i płatności nie są jeszcze obsługiwane.
+    </p>
+  </div>
+</div>
+
+<footer id="contact">
+  <h2>Ga1<span>Shop</span></h2>
+  <p>Sklep dla fanów gamingu i nowoczesnego stylu.</p>
+  <p style="margin-top:15px">Kontakt: kontakt.ga1shop@gmail.com</p>
+  <p style="margin-top:20px">© 2026 Ga1Shop</p>
+</footer>
+
+<script>
+const products = [
+  {
+    name: "Słuchawki Gamingowe",
+    price: 149,
+    category: "Gaming",
+    img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"
+  },
+  {
+    name: "Klawiatura RGB",
+    price: 199,
+    category: "Gaming",
+    img: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600"
+  },
+  {
+    name: "Mysz Gamingowa",
+    price: 89,
+    category: "Gaming",
+    img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"
+  },
+  {
+    name: "Czarna Bluza",
+    price: 129,
+    category: "Ubrania",
+    img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+  },
+  {
+    name: "Koszulka Gamer",
+    price: 69,
+    category: "Ubrania",
+    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+  },
+  {
+    name: "Podkładka Gamingowa",
+    price: 59,
+    category: "Akcesoria",
+    img: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600"
+  },
+  {
+    name: "Monitor Gamingowy",
+    price: 799,
+    category: "Gaming",
+    img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600"
+  },
+  {
+    name: "Plecak Gamer",
+    price: 119,
+    category: "Akcesoria",
+    img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
+  }
+];
+
+let cart = [];
+let currentCategory = "Wszystko";
+
+function showProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const list = document.getElementById("productList");
+
+  list.innerHTML = "";
+
+  const filtered = products.filter(product => {
+    return (
+      (currentCategory === "Wszystko" || product.category === currentCategory) &&
+      product.name.toLowerCase().includes(search)
+    );
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<p>Nie znaleziono produktów.</p>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const index = products.indexOf(product);
+
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.img;
+    img.alt = product.name;
+    img.loading = "lazy";
+    img.onerror = function() {
+      this.style.display = "none";
+    };
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const category = document.createElement("p");
+    category.textContent = product.category;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = product.price + " zł";
+
+    const button = document.createElement("button");
+    button.className = "add-button";
+    button.textContent = "Dodaj do koszyka";
+    button.onclick = () => addToCart(index);
+
+    info.append(name, category, price, button);
+    card.append(img, info);
+    list.append(card);
+  });
+}
+
+function filterCategory(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  showProducts();
+}
+
+function addToCart(index) {
+  cart.push(products[index]);
+  updateCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent = cart.length;
+
+  const items = document.getElementById("cartItems");
+  items.innerHTML = "";
+
+  let total = 0;
+
+  if (cart.length === 0) {
+    items.innerHTML = '<p class="empty">Twój koszyk jest pusty.</p>';
+  }
+
+  cart.forEach((product, index) => {
+    total += product.price;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const label = document.createElement("span");
+    label.textContent = product.name + " – " + product.price + " zł";
+
+    const remove = document.createElement("button");
+    remove.textContent = "Usuń";
+    remove.onclick = () => removeItem(index);
+
+    row.append(label, remove);
+    items.append(row);
+  });
+
+  document.getElementById("total").textContent = "Razem: " + total + " zł";
+}
+
+function openCart() {
+  document.getElementById("cartPanel").style.display = "flex";
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").style.display = "none";
+}
+
+function outsideClose(event) {
+  if (event.target.id === "cartPanel") {
+    closeCart();
+  }
+}
+
+function checkout() {
+  alert("To jest demonstracyjna wersja GAMERZONE. Prawdziwe zamówienia wymagają uruchomienia systemu sprzedaży.");
+}
+
+showProducts();
+updateCart();
+</script>
+
+</body>
+</html>
