@@ -38,6 +38,17 @@ nav a:hover{background:#922ee8}
 footer{background:#12121d;border-top:1px solid #29293d;padding:40px 20px;text-align:center;color:#aaa}
 footer h2{color:white;margin-bottom:12px}
 @media(max-width:650px){header{justify-content:center}nav{justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.product-photos img{height:210px}}
+
+.size-picker{margin:16px 0}.size-picker label{display:block;margin-bottom:8px;font-weight:bold}
+.size-picker select{width:100%;padding:12px;border-radius:8px;border:1px solid #70439a;background:#20202d;color:#fff;font-size:16px}
+.details{margin-top:22px;padding-top:18px;border-top:1px solid #39394e}
+.details h4{color:#bd70ff;margin:15px 0 9px;font-size:17px}
+.details ul{padding-left:20px;color:#d0ccd6;line-height:1.65;font-size:14px}
+.size-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.size-table th,.size-table td{border:1px solid #454052;padding:8px 5px;text-align:center}
+.size-table th{background:#292039;color:#fff}.size-table td:first-child{text-align:left;font-weight:bold}
+.size-note{color:#aaa;font-size:12px;margin-top:8px;line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -104,18 +115,50 @@ function showCategory(category,button){
     const info=document.createElement("div");
     info.className="product-info";
     const title=document.createElement("h3");title.textContent=product.name;
-    const desc=document.createElement("p");desc.textContent="Szara koszulka z nadrukiem GA1ME2RK. Zdjęcia: przód i tył.";
+    const desc=document.createElement("p");desc.textContent="Szara koszulka premium z nadrukiem GA1ME2RK. Zdjęcia przedstawiają przód i tył.";
+    const sizeBox=document.createElement("div");sizeBox.className="size-picker";
+    const sizeLabel=document.createElement("label");sizeLabel.textContent="Wybierz rozmiar:";sizeLabel.htmlFor="shirt-size";
+    const sizeSelect=document.createElement("select");sizeSelect.id="shirt-size";sizeSelect.setAttribute("aria-label","Wybierz rozmiar koszulki");
+    ["S","M","L","XL","XXL"].forEach(size=>{const option=document.createElement("option");option.value=size;option.textContent=size;sizeSelect.append(option);});
+    sizeBox.append(sizeLabel,sizeSelect);
+    const details=document.createElement("div");details.className="details";
+    details.innerHTML=`
+      <h4>Specyfikacja produktu</h4>
+      <ul>
+        <li>Gramatura: 200 g/m²</li>
+        <li>Skład: 100% bawełna organiczna</li>
+        <li>Dla koloru ciemny szary melanż: 70% bawełna, 30% poliester</li>
+        <li>Dla koloru jasny szary melanż: 90% bawełna, 10% wiskoza</li>
+        <li>Gładki materiał single jersey</li>
+        <li>Pranie enzymatyczne – materiał pozbawiony nierówności</li>
+        <li>Wykończenie silikonowe – miękki i przyjemny w dotyku</li>
+        <li>Dekolt z dwuwarstwowym ściągaczem z elastanem</li>
+        <li>Bezszwowe boki</li>
+        <li>Podwójnie gęste szwy</li>
+        <li>Taśma wzmacniająca na karku i ramionach</li>
+        <li>Certyfikat OEKO-TEX</li>
+        <li>Jakość premium</li>
+        <li>Maksymalna wysokość nadruku na rękawkach: 7 cm</li>
+      </ul>
+      <h4>Tabela rozmiarów (cm)</h4>
+      <table class="size-table">
+        <thead><tr><th>Wymiary</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr></thead>
+        <tbody>
+          <tr><td>Szerokość A</td><td>50</td><td>53</td><td>56</td><td>59</td><td>63</td></tr>
+          <tr><td>Długość B</td><td>70</td><td>72</td><td>74</td><td>76</td><td>78</td></tr>
+        </tbody>
+      </table>
+      <p class="size-note">A – szerokość koszulki mierzona na płasko. B – długość koszulki od ramienia do dolnego brzegu. Nadruk GA1ME2RK jest stały i nie podlega edycji.</p>
+    `;
     const price=document.createElement("div");price.className="price";price.textContent=product.price.toFixed(2).replace(".",",")+" zł";
-    const buy=document.createElement("a");buy.className="buy-button";buy.href=product.link;buy.target="_blank";buy.rel="noopener noreferrer";buy.textContent="KUP TERAZ";
-    info.append(title,desc,price,buy);card.append(photos,info);list.append(card);
+    const buy=document.createElement("a");buy.className="buy-button";buy.href=product.link;buy.target="_blank";buy.rel="noopener noreferrer";buy.textContent="KUP TERAZ";buy.title="Link prowadzi obecnie do projektu IdeaShirt";
+    info.append(title,desc,price,sizeBox,details,buy);card.append(photos,info);list.append(card);
   });
 }
 showCategory("Koszulki",document.querySelector(".category.active"));
 </script>
 </body>
 </html>
-
-</script>
 
 </body>
 </html>
